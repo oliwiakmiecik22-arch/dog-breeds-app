@@ -1,12 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
 import heroDog from '../assets/Figusia_pupusia.jpeg'
-import { useRouter } from 'vue-router'
 import { useQuery } from '@tanstack/vue-query'
 import { NSpin, NAlert } from 'naive-ui'
 import { fetchBreeds } from '../services/dogApi'
 
-const router = useRouter()
 const search = ref('')
 
 const { data: breeds, isLoading, isError } = useQuery({
@@ -21,10 +19,6 @@ const filteredBreeds = computed(() => {
     breed.toLowerCase().includes(search.value.toLowerCase())
   )
 })
-
-function goToBreed(breed) {
-  router.push(`/breed/${breed}`)
-}
 </script>
 
 <template>
@@ -57,6 +51,7 @@ function goToBreed(breed) {
             v-model="search"
             type="text"
             placeholder="Search dog breeds..."
+            aria-label="Search dog breeds"
             class="search-input"
           />
         </div>
@@ -66,16 +61,16 @@ function goToBreed(breed) {
         </div>
 
         <div v-else class="breed-grid">
-          <article
+          <RouterLink
             v-for="breed in filteredBreeds"
             :key="breed"
             class="breed-card"
-            @click="goToBreed(breed)"
+            :to="`/breed/${breed}`"
           >
             <div class="circle">🐾</div>
             <h2>{{ breed }}</h2>
             <p>View breed</p>
-          </article>
+          </RouterLink>
         </div>
       </template>
     </section>
@@ -182,8 +177,16 @@ h1 {
   border-radius: 26px;
   padding: 26px;
   cursor: pointer;
+  color: inherit;
+  text-decoration: none;
   box-shadow: 0 14px 35px rgba(50, 20, 80, 0.1);
   transition: 0.25s ease;
+}
+
+.search-input:focus-visible,
+.breed-card:focus-visible {
+  outline: 3px solid #6f329d;
+  outline-offset: 3px;
 }
 
 .breed-card:hover {
