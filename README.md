@@ -1,34 +1,17 @@
 # Dog Breeds App
 
-A polished Vue 3 application that displays dog breeds using the Dog CEO API.
+A Vue learning project for browsing dog breeds and viewing breed details.
 
-## Features
+The interface includes a searchable breed list, detail routes, random images from the [Dog API](https://dog.ceo/dog-api/), and descriptions requested from Wikipedia. It includes loading, error and empty states.
 
-- Vue 3 with Composition API
-- Vue Router with overview and detail pages
-- Dog breed list from Dog CEO API
-- Random breed image on detail page
-- Dynamic breed description from Wikipedia API
-- TanStack Query for data fetching and caching
-- Loading states
-- Error handling
-- Smooth page transitions
-- Smooth image loading
-- Search/filter functionality
-- Responsive modern UI
+![Desktop view of the breed search and list](docs/images/dog-desktop.jpg)
 
-## Tech Stack
+[View the mobile layout](docs/images/dog-mobile.jpg)
 
-- Vue 3
-- Vite
-- Vue Router
-- TanStack Query
-- Naive UI
-- Dog CEO API
-- Wikipedia REST API
+## Status
 
-## Setup
+The application depends on external APIs, so breed information and images require a network connection. Wikipedia descriptions may fall back to generic text when a request fails.
 
-```bash
-npm install
-npm run dev
+## Development
+
+The project uses Vite. Run `npm install`, `npm run dev`, and `npm run build`. No live demo is linked in the repository.
